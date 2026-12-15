@@ -48,6 +48,10 @@ jobs:
       - name: Security headers
         run: python3 tools/check_headers.py site
 
+      # The home page scenes: 5 stops, a day and a night scene each, right names and links, no media or fonts.
+      - name: Scenes
+        run: python3 tools/check_scenes.py site
+
       # What is committed in site/ is exactly what gets served, so it must match its source.
       - name: Pages match the generator
         run: |

@@ -19,13 +19,15 @@ EMAIL = "mitchellpon76@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/ponm/"
 REPO = "https://github.com/mjpon/car-maker-identifier"
 FONT_URL = "https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600&display=swap"
+# The home page also loads weight 700, which the scene titles use. Other pages don't need it.
+FONT_URL_HOME = FONT_URL.replace("600&", "600;700&")
 LOGO = (
     '<svg class="logo" viewBox="0 0 36 36" aria-hidden="true" focusable="false">'
     '<rect class="tile" width="36" height="36" rx="3"/>'
     '<path class="glyph" d="M9 18h18M14 13.5v9M18 12v12M22 13.5v9"/></svg>'
 )
 ASSETS = ("favicon.svg", "favicon-32.png", "apple-touch-icon.png", "logo.svg", "motion.js", "theme.js",
-          "vendor/anime.js", "vendor/anime-LICENSE.md")
+          "vendor/anime.js", "vendor/anime-LICENSE.md", "scenes.css", "scenes.js")
 
 DESIGN_RAIL = "SBB and ÖBB"
 
@@ -211,6 +213,32 @@ def link(path, preview):
     return path + "index.html" if preview else path
 
 
+# Scenes on the home page: one day and one night scene per project, filled from tools/scenes/<kind>/<slug>.html.
+# The templates hold only artwork and layout. All text comes from P, so P stays the one source of copy.
+SCENE_DIR = HERE / "scenes"
+
+
+def scene_html(p, kind, preview):
+    text = (SCENE_DIR / kind / f"{p['slug']}.html").read_text(encoding="utf-8")
+    values = {
+        "name": e(p["name"]), "blurb": e(p["blurb"]), "made": e(p["made"]), "status": e(p["status"]),
+        "line": a(p["line"]), "href": a(link(f"work/{p['slug']}/", preview)),
+    }
+    for key, val in values.items():
+        text = text.replace("{{" + key + "}}", val)
+    if "{{" in text:
+        raise SystemExit(f"unfilled placeholder in scenes/{kind}/{p['slug']}.html")
+    return text.rstrip() + "\n"
+
+
+def pstop_html(p, preview):
+    return (
+        f'<div class="pstop" id="p-{p["slug"]}">\n'
+        + scene_html(p, "day", preview) + scene_html(p, "night", preview)
+        + "</div>\n"
+    )
+
+
 # ---------------------------------------------------------------------------
 # Network map for the home page.
 # Every line leaves one interchange (home) and runs to its projects, like a transit
@@ -343,7 +371,7 @@ HEAD_JS = ("<script>(function(d){d.classList.add('js');try{var t=localStorage.ge
            "if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})(document.documentElement)</script>\n")
 
 
-def head(title, desc, css_href, assets="", extra=""):
+def head(title, desc, css_href, assets="", extra="", font_url=None):
     return (
         '<!doctype html>\n<html lang="en">\n<head>\n'
         '<meta charset="utf-8">\n'
@@ -356,7 +384,7 @@ def head(title, desc, css_href, assets="", extra=""):
         f'<link rel="apple-touch-icon" href="{assets}apple-touch-icon.png">\n'
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-        f'<link rel="stylesheet" href="{FONT_URL}">\n'
+        f'<link rel="stylesheet" href="{font_url or FONT_URL}">\n'
         f'<link rel="stylesheet" href="{css_href}">\n'
         + HEAD_JS
         + f'<script src="{assets}theme.js" defer></script>\n'
@@ -391,14 +419,17 @@ def header(home, root=None):
     )
 
 
-def footer():
+def footer(credit=False):
+    # The scene credit is on the home page only, where the scenes are.
+    note = "  <p>Scene styles inspired by Tomorrowland (2015).</p>\n" if credit else ""
     return (
         '<footer class="foot">\n'
         f"  <p>© 2026 {NAME}. These are independent projects and concepts. None of them is a product of, or endorsed by, "
         "Roche, the U.S. Coast Guard, the Coast Guard Auxiliary, BoatUS, SBB, ÖBB or any agency named on these pages.</p>\n"
         "  <p>SBB, ÖBB, the U.S. National Design Studio and the Mini Metro UI case study are visual references only. "
         "No logos, marks or game artwork are used.</p>\n"
-        "</footer>\n"
+        + note
+        + "</footer>\n"
     )
 
 
@@ -470,7 +501,9 @@ def group_html(line, preview):
         f'<div class="group" id="line-{line["key"]}" data-line="{line["key"]}">\n'
         f'<h3 class="line-head"><span class="badge">{st(line["shape"])}{e(line["name"])}</span>'
         f'<span class="line-note">{e(line["note"])} {count_label(len(items))}.</span></h3>\n'
-        f'<ul class="board">\n{rows}</ul>\n</div>\n'
+        f'<ul class="board">\n{rows}</ul>\n'
+        + "".join(pstop_html(p, preview) for p in items)
+        + "</div>\n"
     )
 
 
@@ -525,10 +558,11 @@ def home_inner(preview):
         '<section class="sec" id="contact">\n<h2>Contact</h2>\n'
         + contact
         + "</section>\n</main>\n"
-        + footer()
+        + footer(credit=True)
         + "</div>\n"
         + SCROLLSPY
         + '<script type="module" src="motion.js"></script>\n'
+        '<script src="scenes.js" defer></script>\n'
     )
 
 
@@ -616,7 +650,7 @@ def home_page_prod():
     return (
         head(f"{NAME} | Software engineer",
              "Software engineer who enjoys concepts and building things. Maps, data apps and small tools for boating and public data.",
-             "styles.css")
+             "styles.css", extra='<link rel="stylesheet" href="scenes.css">\n', font_url=FONT_URL_HOME)
         + home_inner(False)
         + "</body>\n</html>\n"
     )
@@ -627,8 +661,9 @@ def home_fragment_preview(css):
         "<title>Mitchell Portfolio</title>\n"
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-        f'<link rel="stylesheet" href="{FONT_URL}">\n'
+        f'<link rel="stylesheet" href="{FONT_URL_HOME}">\n'
         f"<style>\n{css}\n</style>\n"
+        '<link rel="stylesheet" href="scenes.css">\n'
         + HEAD_JS
         + '<script src="theme.js" defer></script>\n'
         + home_inner(True)
