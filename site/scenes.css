@@ -1,0 +1,1177 @@
+/*
+  Scenes for the home page: one full-screen credits-style scene per project stop.
+  The day set shows in light mode and the night set in dark mode, using the same rules as styles.css:
+  the device setting, unless the header switch has chosen (data-theme on the root element).
+  site/scenes.js fills in --sp, --enter and .is-in. Only the home page loads this file.
+*/
+html, body { overflow-x: clip; }
+
+/* Scene shell. Each scene is a tall track with a sticky full-screen stage. */
+.pstop { position: relative; }
+.scene { position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: 220vh; --sp: 0; --enter: 0; }
+.scene-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; isolation: isolate; }
+
+/* Which set shows. Light shows the day scenes, dark shows the night scenes. */
+.sc-night { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sc-day { display: none; }
+  :root:not([data-theme="light"]) .sc-night { display: block; }
+}
+:root[data-theme="dark"] .sc-day { display: none; }
+:root[data-theme="dark"] .sc-night { display: block; }
+:root[data-theme="light"] .sc-day { display: block; }
+:root[data-theme="light"] .sc-night { display: none; }
+
+/* The page line is fixed above the scenes. Its labels and marks are drawn for a plain page, so they get a
+   backing plate in the page color while they cross scene artwork. On the plain page the plate is invisible. */
+.pageline::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem -0.375rem -0.75rem;
+  z-index: -1;
+  border-radius: 0.5rem;
+  background: var(--bg);
+  opacity: 1;
+}
+
+/* Day scenes */
+.sc-day {
+  --tld-sky: #e0ecf4;
+  --tld-rail-bg: #f3f7fa;
+  --tld-ink: #1b1f23;
+  --tld-teal: #1f6f6b;
+  --tld-mint: #72c4b2;
+  --tld-cream: #f6efe2;
+  --tld-red: #d6001c;
+  --tld-line: #1d63c9;
+  --tld-on-line: #ffffff;
+  --tld-rail-x: max(20px, calc(50vw - 36rem));
+  --tld-font: "Public Sans", sans-serif;
+  font-family: var(--tld-font);
+  color: var(--tld-ink);
+}
+
+/* Explicit light-theme line colors so dark system themes never override them */
+.sc-day[data-line="maps"] {
+  --tld-line: #1d63c9;
+  --tld-on-line: #ffffff;
+}
+
+.sc-day[data-line="apps"] {
+  --tld-line: #17794a;
+  --tld-on-line: #ffffff;
+}
+
+.sc-day[data-line="tools"] {
+  --tld-line: #6b3fb5;
+  --tld-on-line: #ffffff;
+}
+
+.sc-day .scene-stage {
+  background: var(--tld-sky);
+  color: var(--tld-ink);
+}
+
+/* Bottom-35% project backdrop with calm --sp horizontal parallax */
+.sc-day .tld-backdrop {
+  position: absolute;
+  left: -60px;
+  right: -60px;
+  bottom: 0;
+  z-index: 1;
+  display: block;
+  width: calc(100% + 120px);
+  height: clamp(260px, 35vh, 360px);
+  pointer-events: none;
+}
+
+.sc-day .tld-layer-far {
+  transform: translateX(calc((var(--sp, 0) - 0.5) * -18px));
+  will-change: transform;
+}
+
+.sc-day .tld-layer-mid {
+  transform: translateX(calc((var(--sp, 0) - 0.5) * -36px));
+  will-change: transform;
+}
+
+.sc-day .tld-layer-near {
+  transform: translateX(calc((var(--sp, 0) - 0.5) * -54px));
+  will-change: transform;
+}
+
+/* Rounded-hub line badge in the open upper-right sky, clear of text */
+.sc-day .tld-hub-wrap {
+  position: absolute;
+  top: clamp(24px, 5vh, 52px);
+  right: max(40px, 4.5vw);
+  z-index: 2;
+  width: clamp(128px, 11.5vw, 160px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+.sc-day.is-in .tld-hub-wrap {
+  opacity: 1;
+}
+
+.sc-day .tld-hub-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform: translateY(calc((var(--sp, 0.5) - 0.5) * -10px));
+  will-change: transform;
+}
+
+.sc-day .tld-hub-line {
+  stroke-width: 7.2;
+}
+
+.sc-day[data-line="maps"] .tld-hub-line--maps,
+.sc-day[data-line="apps"] .tld-hub-line--apps,
+.sc-day[data-line="tools"] .tld-hub-line--tools {
+  stroke-width: 9.2;
+}
+
+.sc-day .tld-hub-pill {
+  fill: var(--tld-sky);
+  stroke: var(--tld-ink);
+  stroke-width: 3.2;
+}
+
+.sc-day .tld-hub-stop {
+  fill: var(--tld-sky);
+  stroke: var(--tld-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0.55);
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 480ms cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+.sc-day.is-in .tld-hub-stop {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sc-day.is-in .tld-hub-stop--apps { transition-delay: 240ms; }
+.sc-day.is-in .tld-hub-stop--maps { transition-delay: 370ms; }
+.sc-day.is-in .tld-hub-stop--tools { transition-delay: 500ms; }
+
+/* Transit identity: light neutral rail strip + 6px rounded vertical line rail */
+.sc-day .tld-rail-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sc-day .tld-rail-strip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--tld-rail-x) - 11px);
+  width: 28px;
+  background: var(--tld-rail-bg);
+}
+
+.sc-day .tld-rail-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--tld-rail-x);
+  width: 6px;
+  border-radius: 3px;
+  background: var(--tld-line);
+}
+
+/* Centered stacked credit block in the open upper sky, clear of the bottom motif band */
+.sc-day .tld-foreground {
+  position: absolute;
+  inset: 16px 0 38vh 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+}
+
+.sc-day .tld-credit {
+  width: 100%;
+  text-align: center;
+}
+
+.sc-day .tld-col {
+  width: 100%;
+  padding-inline: max(48px, calc(var(--tld-rail-x) + 64px));
+}
+
+.sc-day .tld-col > * {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+/* Calm 700ms entrance on .is-in */
+.sc-day .tld-fade {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-day.is-in .tld-fade {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sc-day.is-in .tld-d1 { transition-delay: 0ms; }
+.sc-day.is-in .tld-d2 { transition-delay: 70ms; }
+.sc-day.is-in .tld-d3 { transition-delay: 140ms; }
+.sc-day.is-in .tld-d4 { transition-delay: 220ms; }
+.sc-day.is-in .tld-d5 { transition-delay: 290ms; }
+.sc-day.is-in .tld-d6 { transition-delay: 350ms; }
+
+/* 1. Line badge pill */
+.sc-day .tld-badge-wrap {
+  margin: 0 auto 1.125rem;
+}
+
+.sc-day .tld-line-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0 1rem 0 0.875rem;
+  border: 1.5px solid var(--tld-ink);
+  border-radius: 999px;
+  background: var(--tld-line);
+  color: var(--tld-on-line);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.sc-day .tld-badge-ico {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: var(--tld-on-line);
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+/* 2. Credit role line */
+.sc-day .tld-role {
+  margin: 0 auto 0.5rem;
+  color: var(--tld-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* 3. Title row + station marker level with the project name */
+.sc-day .tld-title-row {
+  position: relative;
+  width: 100%;
+  margin: 0 0 1rem;
+}
+
+.sc-day .tld-station {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--tld-rail-x) + 3px);
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.sc-day .tld-station-plate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--tld-rail-bg);
+  transform: translate(-50%, -50%);
+}
+
+.sc-day .tld-station-plate::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  background: var(--tld-line);
+  transform: translateX(-50%);
+}
+
+.sc-day .tld-here-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  border: 3px solid var(--tld-red);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.45);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+    transform 620ms cubic-bezier(0.22, 1.25, 0.36, 1) 120ms;
+}
+
+.sc-day.is-in .tld-here-ring {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.sc-day .tld-station-sym {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 26px;
+  height: 26px;
+  fill: var(--tld-rail-bg);
+  stroke: var(--tld-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.sc-day .tld-title {
+  margin: 0 auto;
+  color: var(--tld-ink);
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* 4. Blurb */
+.sc-day .tld-blurb {
+  margin: 0 auto 0.875rem;
+  max-width: 44ch;
+  color: var(--tld-ink);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* 5. Made with */
+.sc-day .tld-made {
+  margin: 0 auto 1.375rem;
+  color: var(--tld-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+
+/* 6 & 7. Status pill and link */
+.sc-day .tld-actions {
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+}
+
+.sc-day .tld-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.875rem;
+  border: 1.5px solid var(--tld-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tld-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.sc-day .tld-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.375rem;
+  border: 1.5px solid var(--tld-ink);
+  border-radius: 999px;
+  background: var(--tld-ink);
+  color: var(--tld-cream);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.sc-day .tld-link:hover {
+  background: var(--tld-teal);
+  border-color: var(--tld-teal);
+  color: var(--tld-cream);
+}
+
+.sc-day .tld-link:focus-visible {
+  outline: 3px solid var(--tld-ink);
+  outline-offset: 3px;
+}
+
+/* Per-project calm scroll micro-motion */
+.sc-day.scene--01 .tld-buoy {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  transform: translateY(calc((var(--sp, 0.5) - 0.5) * -7px)) rotate(calc((var(--sp, 0.5) - 0.5) * 6deg));
+  will-change: transform;
+}
+
+.sc-day.scene--01 .tld-boat-moored {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  transform: translateY(calc((var(--sp, 0.5) - 0.5) * 4px)) rotate(calc((var(--sp, 0.5) - 0.5) * -3deg));
+  will-change: transform;
+}
+
+.sc-day.scene--01 .tld-boat-derelict {
+  transform-box: fill-box;
+  transform-origin: 50% 75%;
+  transform: translateY(calc((var(--sp, 0.5) - 0.5) * -3px)) rotate(calc((var(--sp, 0.5) - 0.5) * 2.5deg));
+  will-change: transform;
+}
+
+.sc-day.scene--02 .tld-lane-dashes {
+  transform: translateX(calc((var(--sp, 0.5) - 0.5) * -16px));
+  will-change: transform;
+}
+
+.sc-day.scene--02 .tld-lamp-glow {
+  opacity: calc(0.68 + var(--sp, 0.5) * 0.32);
+}
+
+.sc-day.scene--03 .tld-terminal {
+  transform: translateX(calc((var(--sp, 0.5) - 0.5) * -14px));
+  will-change: transform;
+}
+
+.sc-day.scene--04 .tld-gear {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(calc((var(--sp, 0.5) - 0.5) * 90deg));
+  will-change: transform;
+}
+
+.sc-day.scene--04 .tld-badges {
+  transform: translateY(calc((var(--sp, 0.5) - 0.5) * -8px));
+  will-change: transform;
+}
+
+.sc-day.scene--04 .tld-conveyor-rollers {
+  transform: translateX(calc((var(--sp, 0.5) - 0.5) * -14px));
+  will-change: transform;
+}
+
+.sc-day.scene--05 .tld-vest {
+  transform-box: fill-box;
+  transform-origin: 50% 6%;
+  transform: rotate(calc((var(--sp, 0.5) - 0.5) * 3.5deg));
+  will-change: transform;
+}
+
+.sc-day.scene--05 .tld-clipboard {
+  transform: translateY(calc((var(--sp, 0.5) - 0.5) * -6px));
+  will-change: transform;
+}
+
+/* Mobile (390x844 and below 48rem) */
+@media (max-width: 47.99rem) {
+  .sc-day {
+    --tld-rail-x: 20px;
+  }
+
+  .sc-day .scene-stage {
+    background: linear-gradient(
+      to top,
+      var(--tld-teal) 0,
+      var(--tld-teal) calc(8vh + 2px),
+      var(--tld-sky) calc(8vh + 2px)
+    );
+  }
+
+  .sc-day .tld-backdrop {
+    bottom: 8vh;
+    height: 28vh;
+  }
+
+  .sc-day .tld-hub-wrap {
+    top: 14px;
+    right: 22px;
+    width: 80px;
+  }
+
+  .sc-day .tld-foreground {
+    inset: 78px 0 38vh 0;
+  }
+
+  .sc-day .tld-col {
+    padding-left: calc(var(--tld-rail-x) + 64px);
+    padding-right: 24px;
+  }
+
+  .sc-day .tld-badge-wrap {
+    margin-bottom: 0.75rem;
+  }
+
+  .sc-day .tld-line-badge {
+    font-size: 0.9375rem;
+  }
+
+  .sc-day .tld-role {
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.2em;
+  }
+
+  .sc-day .tld-title-row {
+    margin-bottom: 0.75rem;
+  }
+
+  .sc-day .tld-station {
+    width: 22px;
+    height: 22px;
+  }
+
+  .sc-day .tld-station-plate {
+    width: 38px;
+    height: 38px;
+  }
+
+  .sc-day .tld-here-ring {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sc-day .tld-station-sym {
+    width: 22px;
+    height: 22px;
+  }
+
+  .sc-day .tld-title {
+    font-size: clamp(1.5rem, 6.2vw, 2rem);
+    letter-spacing: 0.04em;
+  }
+
+  .sc-day .tld-blurb {
+    margin-bottom: 0.625rem;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .sc-day .tld-made {
+    margin-bottom: 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .sc-day .tld-actions {
+    gap: 0.5rem 0.625rem;
+  }
+
+  .sc-day .tld-status {
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .sc-day .tld-link {
+    min-height: 44px;
+    padding: 0 1.125rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Reduced motion: disable animations and transitions, show final settled state */
+@media (prefers-reduced-motion: reduce) {
+  .sc-day *,
+  .sc-day *::before,
+  .sc-day *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sc-day .tld-fade,
+  .sc-day.is-in .tld-fade,
+  .sc-day .tld-hub-wrap,
+  .sc-day.is-in .tld-hub-wrap,
+  .sc-day .tld-hub-stop,
+  .sc-day.is-in .tld-hub-stop {
+    opacity: 1;
+    transform: none;
+  }
+
+  .sc-day .tld-here-ring,
+  .sc-day.is-in .tld-here-ring {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .sc-day .tld-hub-svg,
+  .sc-day .tld-layer-far,
+  .sc-day .tld-layer-mid,
+  .sc-day .tld-layer-near,
+  .sc-day.scene--01 .tld-buoy,
+  .sc-day.scene--01 .tld-boat-moored,
+  .sc-day.scene--01 .tld-boat-derelict,
+  .sc-day.scene--02 .tld-lane-dashes,
+  .sc-day.scene--03 .tld-terminal,
+  .sc-day.scene--04 .tld-gear,
+  .sc-day.scene--04 .tld-badges,
+  .sc-day.scene--04 .tld-conveyor-rollers,
+  .sc-day.scene--05 .tld-vest,
+  .sc-day.scene--05 .tld-clipboard {
+    transform: none;
+  }
+
+  .sc-day.scene--02 .tld-lamp-glow {
+    opacity: 0.85;
+  }
+}
+
+/* Night scenes */
+.sc-night {
+  --tl-bg: #0f1a1f;
+  --tl-ground: #183c44;
+  --tl-deep: #1f4a52;
+  --tl-mid: #2a6670;
+  --tl-mint: #7fd1b9;
+  --tl-lime: #d8e86a;
+  --tl-ink: #c9d4d8;
+  --tl-station-stroke: #eef0f2;
+  --tl-here: #ff4a57;
+  --tl-rail: #6aa6ff;
+  --tl-on-rail: #111417;
+  --tl-rail-x: max(20px, calc(50vw - 36rem));
+  --tl-text-x: max(calc(var(--tl-rail-x) + 64px), 48vw);
+  --tl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tl-orbit-start: 0deg;
+  --tl-back-shift: -22px;
+  --tl-front-shift: -52px;
+  font-family: "Public Sans", sans-serif;
+  color: var(--tl-ink);
+}
+
+.sc-night[data-line="maps"] {
+  --tl-rail: #6aa6ff;
+  --tl-on-rail: #111417;
+}
+
+.sc-night[data-line="apps"] {
+  --tl-rail: #45d08a;
+  --tl-on-rail: #111417;
+}
+
+.sc-night[data-line="tools"] {
+  --tl-rail: #b199ff;
+  --tl-on-rail: #111417;
+}
+
+.sc-night .scene-stage {
+  background: var(--tl-bg);
+}
+
+/* Open sky + small thin orbit/dotted-ring style ornament */
+.sc-night .tl-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sc-night .tl-orbit-wrap {
+  position: absolute;
+  top: clamp(64px, 11vh, 118px);
+  left: calc((var(--tl-rail-x) + var(--tl-text-x)) / 2);
+  width: clamp(136px, 13vw, 184px);
+  height: clamp(136px, 13vw, 184px);
+  transform: translateX(-50%);
+  opacity: 0.32;
+  transition: opacity 900ms var(--tl-ease);
+}
+
+.sc-night.is-in .tl-orbit-wrap {
+  opacity: 0.88;
+}
+
+.sc-night .tl-orbit {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(calc(var(--tl-orbit-start) + var(--sp) * 32deg));
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Per-scene subtle orbit orientation and parallax cadence */
+.sc-night.scene--01 {
+  --tl-orbit-start: -12deg;
+  --tl-back-shift: -20px;
+  --tl-front-shift: -52px;
+}
+
+.sc-night.scene--02 {
+  --tl-orbit-start: 18deg;
+  --tl-back-shift: -18px;
+  --tl-front-shift: -48px;
+}
+
+.sc-night.scene--03 {
+  --tl-orbit-start: -28deg;
+  --tl-back-shift: -16px;
+  --tl-front-shift: -44px;
+}
+
+.sc-night.scene--04 {
+  --tl-orbit-start: 8deg;
+  --tl-back-shift: -20px;
+  --tl-front-shift: -54px;
+}
+
+.sc-night.scene--05 {
+  --tl-orbit-start: -20deg;
+  --tl-back-shift: -16px;
+  --tl-front-shift: -42px;
+}
+
+/* Lower 40% layered flat-silhouette diorama */
+.sc-night .tl-diorama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(320px, 40vh, 440px);
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sc-night .tl-diorama::before {
+  content: "";
+  display: none;
+}
+
+.sc-night .tl-layer {
+  position: absolute;
+  bottom: 0;
+  left: -80px;
+  width: calc(100% + 160px);
+  height: 100%;
+  display: block;
+  will-change: transform;
+}
+
+.sc-night .tl-layer--back {
+  transform: translate3d(calc((var(--sp) - 0.5) * var(--tl-back-shift)), 0, 0);
+}
+
+.sc-night .tl-layer--front {
+  transform: translate3d(calc((var(--sp) - 0.5) * var(--tl-front-shift)), 0, 0);
+}
+
+.sc-night .tl-beacon {
+  opacity: 0.35;
+  transition: opacity 900ms var(--tl-ease) 360ms;
+}
+
+.sc-night.is-in .tl-beacon {
+  opacity: 1;
+}
+
+/* Transit identity: full-height 6px rounded vertical rail */
+.sc-night .tl-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--tl-rail-x);
+  width: 6px;
+  border-radius: 3px;
+  background: var(--tl-rail);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Credit block in open sky, off-center right, raised cleanly above diorama */
+.sc-night .tl-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding-top: clamp(32px, 5.5vh, 60px);
+  padding-left: var(--tl-text-x);
+  padding-right: clamp(44px, 6vw, 96px);
+}
+
+/* 1. Line badge pill */
+.sc-night .tl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  margin: 0 0 1rem;
+  padding: 0 1rem 0 0.875rem;
+  border-radius: 999px;
+  background: var(--tl-rail);
+  color: var(--tl-on-rail);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 700ms var(--tl-ease) 0ms, transform 700ms var(--tl-ease) 0ms;
+}
+
+.sc-night .tl-badge-icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: var(--tl-on-rail);
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+/* 2. Tracked caps role line */
+.sc-night .tl-role {
+  margin: 0 0 0.5rem;
+  color: var(--tl-mint);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 700ms var(--tl-ease) 0ms, transform 700ms var(--tl-ease) 0ms;
+}
+
+/* 3. Project name row + level station symbol and you-are-here ring */
+.sc-night .tl-title-row {
+  position: relative;
+  margin: 0 0 0.875rem;
+  max-width: 34rem;
+}
+
+.sc-night .tl-station {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--tl-rail-x) + 3px - var(--tl-text-x));
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.sc-night .tl-station-svg {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  fill: var(--tl-bg);
+  stroke: var(--tl-station-stroke);
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.sc-night .tl-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--tl-here);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.55);
+  transition: opacity 600ms var(--tl-ease) 240ms, transform 700ms var(--tl-ease) 240ms;
+}
+
+.sc-night .tl-title {
+  margin: 0;
+  color: var(--tl-lime);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 700ms var(--tl-ease) 240ms, transform 700ms var(--tl-ease) 240ms;
+}
+
+/* 4. Blurb */
+.sc-night .tl-blurb {
+  margin: 0 0 0.625rem;
+  max-width: 38ch;
+  color: var(--tl-ink);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.52;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 700ms var(--tl-ease) 440ms, transform 700ms var(--tl-ease) 440ms;
+}
+
+/* 5. Made with */
+.sc-night .tl-made {
+  margin: 0 0 1.125rem;
+  max-width: 38ch;
+  color: var(--tl-ink);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.48;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 700ms var(--tl-ease) 520ms, transform 700ms var(--tl-ease) 520ms;
+}
+
+/* 6 & 7. Status pill and project link */
+.sc-night .tl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 700ms var(--tl-ease) 600ms, transform 700ms var(--tl-ease) 600ms;
+}
+
+.sc-night .tl-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.875rem;
+  border: 1px solid rgba(201, 212, 216, 0.55);
+  border-radius: 999px;
+  color: var(--tl-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.sc-night .tl-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.375rem;
+  border: 1.5px solid var(--tl-lime);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tl-lime);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.sc-night .tl-cta:hover {
+  background: var(--tl-lime);
+  color: var(--tl-bg);
+}
+
+.sc-night .tl-cta:focus-visible {
+  outline: 3px solid var(--tl-lime);
+  outline-offset: 3px;
+}
+
+/* Calm staged entrances on .is-in */
+.sc-night.is-in .tl-badge,
+.sc-night.is-in .tl-role,
+.sc-night.is-in .tl-title,
+.sc-night.is-in .tl-blurb,
+.sc-night.is-in .tl-made,
+.sc-night.is-in .tl-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sc-night.is-in .tl-ring {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Mobile layout (390x844 and below 48rem) */
+@media (max-width: 47.99rem) {
+  .sc-night {
+    --tl-rail-x: 20px;
+    --tl-text-x: 72px;
+    --tl-back-shift: -10px;
+    --tl-front-shift: -24px;
+  }
+
+  .sc-night .tl-content {
+    padding-top: clamp(20px, 3.2vh, 32px);
+    padding-left: var(--tl-text-x);
+    padding-right: 22px;
+  }
+
+  .sc-night .tl-badge {
+    min-height: 2rem;
+    margin-bottom: 0.75rem;
+    padding: 0 0.875rem 0 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .sc-night .tl-role {
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+  }
+
+  .sc-night .tl-title-row {
+    margin-bottom: 0.625rem;
+  }
+
+  .sc-night .tl-station,
+  .sc-night .tl-station-svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .sc-night .tl-ring {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sc-night .tl-title {
+    font-size: clamp(1.5rem, 6.6vw, 2rem);
+    line-height: 1.08;
+  }
+
+  .sc-night .tl-blurb {
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.44;
+  }
+
+  .sc-night .tl-made {
+    margin-bottom: 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .sc-night .tl-actions {
+    gap: 0.5rem 0.625rem;
+  }
+
+  .sc-night .tl-status {
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .sc-night .tl-cta {
+    padding: 0 1.125rem;
+    font-size: 1rem;
+  }
+
+  /* Keep the small orbit ornament in open sky cleanly below text and above the diorama */
+  .sc-night .tl-orbit-wrap {
+    top: auto;
+    left: auto;
+    right: 18px;
+    bottom: calc(38vh + 8px);
+    width: 84px;
+    height: 84px;
+    transform: none;
+  }
+
+  /* Mobile motifs occupy roughly 62% to 92% of stage height, with ground continuing seamlessly below */
+  .sc-night .tl-diorama {
+    height: 38vh;
+  }
+
+  .sc-night .tl-diorama::before {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(8vh + 2px);
+    background: var(--tl-ground);
+  }
+
+  .sc-night .tl-layer {
+    bottom: 8vh;
+    left: -40px;
+    width: calc(100% + 80px);
+    height: 30vh;
+  }
+}
+
+@media (max-width: 47.99rem) and (max-height: 740px) {
+  .sc-night .tl-orbit-wrap {
+    display: none;
+  }
+}
+
+/* Reduced motion: disable animations/transitions, show final settled state */
+@media (prefers-reduced-motion: reduce) {
+  .sc-night,
+  .sc-night * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sc-night .tl-badge,
+  .sc-night .tl-role,
+  .sc-night .tl-title,
+  .sc-night .tl-blurb,
+  .sc-night .tl-made,
+  .sc-night .tl-actions {
+    opacity: 1;
+    transform: none;
+  }
+
+  .sc-night .tl-orbit-wrap {
+    opacity: 0.88;
+  }
+
+  .sc-night .tl-orbit {
+    transform: rotate(calc(var(--tl-orbit-start) + 16deg));
+  }
+
+  .sc-night .tl-ring {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .sc-night .tl-beacon {
+    opacity: 1;
+  }
+
+  .sc-night .tl-layer--back,
+  .sc-night .tl-layer--front {
+    transform: none;
+  }
+}

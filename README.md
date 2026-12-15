@@ -6,8 +6,10 @@ A static portfolio for five projects: the derelict vessel map, the abandoned veh
 site/                 The website: pages, styles and images.
 site/motion.js        The home page's animations.
 site/theme.js         The light and dark switch.
+site/scenes.css, site/scenes.js  The home page scenes. Their artwork is in tools/scenes/.
 site/vendor/          A trimmed copy of anime.js, which motion.js uses.
 tools/build_site.py   Optional. Rewrites the pages in site/ from the project list inside it.
+tools/check_scenes.py Checks the home page scenes.
 tools/vendor_anime.sh Rebuilds site/vendor/anime.js. Needs Node.
 LICENSE               All rights reserved.
 ```
@@ -56,6 +58,10 @@ The home page opens with a network map: every project is a station on its line, 
 With "reduce motion" turned on, the map shows up finished and nothing travels. The map is drawn by `build_site.py` from the project list, so a new project gets a station when the script runs. Its layout is set in `NET_LAYOUTS`, one for wide screens and one for phones.
 
 The header has a light and dark switch on every page (`site/theme.js`). Until someone uses it, the site follows the device's setting. A choice is saved in that browser and applied before the page paints, and the new colors roll down from the header.
+
+## Scenes
+
+Each project on the home page also has a full-screen scene under its row, in the style of a film's end credits: a station on its line, the project name, a line about it and a link. Scrolling moves the artwork a little. Light mode shows the day scenes and dark mode the night scenes, following the same device setting and header switch as the rest of the site, and with "reduce motion" on they sit still, finished. The artwork is in `tools/scenes/day/` and `tools/scenes/night/`, one file per project. All the words come from the project list in `build_site.py`, so edit the text there. The styles are `site/scenes.css` and the scroll behavior is `site/scenes.js`. The scenes use only drawings made for this site: no footage, logos, images or fonts from the film. The home page footer credits the inspiration with one line, "Scene styles inspired by Tomorrowland (2015)." Run `python3 tools/check_scenes.py site` to check them. It also fails if the film's name shows up anywhere else.
 
 The site serves its own copy of anime.js because the security policy only runs scripts from this domain. To update it, change `VERSION` in `tools/vendor_anime.sh` and run it.
 

@@ -1,0 +1,143 @@
+<section class="scene sc-day scene--02" data-line="{{line}}" aria-labelledby="t-abandoned-vehicle-map--day">
+  <div class="scene-stage">
+    <!-- Vehicles backdrop: curb, street with dashed lane line, three parked cars (one abandoned on a flat tire with dusty cover), and one plain streetlight -->
+    <svg class="tld-backdrop" viewBox="0 0 1400 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <!-- Far layer: flat sidewalk curb horizon and one Googie-curved plain streetlight post -->
+      <g class="tld-layer-far">
+        <rect fill="#72c4b2" x="-120" y="194" width="1640" height="34"/>
+        <rect fill="#1f6f6b" x="-120" y="192" width="1640" height="4"/>
+
+        <!-- Single plain streetlight post with boomerang cantilevered arm -->
+        <polygon fill="#1f6f6b" points="884,196 889,28 898,28 903,196"/>
+        <rect fill="#1f6f6b" x="877" y="184" width="33" height="12" rx="6"/>
+        <path fill="none" stroke="#1f6f6b" stroke-width="8" stroke-linecap="round" d="M893 34Q868 12 790 26"/>
+        <path fill="#1f6f6b" d="M748 29Q782 10 818 27Q788 37 748 29Z"/>
+        <ellipse class="tld-lamp-glow" fill="#f6efe2" stroke="#1f6f6b" stroke-width="2" cx="783" cy="33" rx="22" ry="5"/>
+      </g>
+
+      <!-- Mid layer: three parked side-view cars, center car tilted on a flat front tire with missing hubcap and dusty cover -->
+      <g class="tld-layer-mid">
+        <!-- Parked Car 1 (left, upright mid-century sedan) -->
+        <path fill="#72c4b2" stroke="#1f6f6b" stroke-width="2.5" stroke-linejoin="round" d="M244 206V170Q252 152 294 150L322 114Q352 104 400 112L426 150Q450 156 456 176V206Z"/>
+        <path fill="#1f6f6b" d="M326 122Q354 114 396 120L414 150H310Z"/>
+        <line stroke="#1f6f6b" stroke-width="3.5" stroke-linecap="round" x1="260" y1="176" x2="442" y2="176"/>
+        <circle fill="#1f6f6b" cx="296" cy="204" r="23"/>
+        <circle fill="#f6efe2" cx="296" cy="204" r="11"/>
+        <circle fill="#1f6f6b" cx="296" cy="204" r="4"/>
+        <circle fill="#1f6f6b" cx="408" cy="204" r="23"/>
+        <circle fill="#f6efe2" cx="408" cy="204" r="11"/>
+        <circle fill="#1f6f6b" cx="408" cy="204" r="4"/>
+
+        <!-- Parked Car 2 (center hero: abandoned car tilted nose-down on a flat tire, missing hubcap, dusty cover) -->
+        <g transform="rotate(-6 628 202)">
+          <path fill="#1f6f6b" d="M534 202V166Q542 148 580 146L606 108Q636 98 682 106L706 146Q720 152 724 172V202Z"/>
+          <path fill="#8fd3c0" d="M610 116Q638 108 678 114L696 146H594Z"/>
+          <!-- Dusty draped cover over hood and roof -->
+          <path fill="#f6efe2" stroke="#1f6f6b" stroke-width="2.8" stroke-linejoin="round" d="M540 156Q570 138 604 104Q642 92 686 102Q708 124 718 152Q688 168 652 154Q612 172 576 160Q554 170 540 156Z"/>
+          <path fill="none" stroke="#4d9e8e" stroke-width="3.5" stroke-linecap="round" d="M586 146Q632 128 678 142"/>
+          <line stroke="#f6efe2" stroke-width="3.5" stroke-linecap="round" x1="548" y1="180" x2="710" y2="180"/>
+        </g>
+        <!-- Squashed flat front tire -->
+        <path fill="#1f6f6b" d="M548 219Q548 194 574 194Q600 194 600 219Q600 223 593 223H555Q548 223 548 219Z"/>
+        <ellipse fill="#8fd3c0" cx="574" cy="212" rx="11.5" ry="8.5"/>
+        <circle fill="#1f6f6b" cx="574" cy="212" r="4.5"/>
+        <!-- Rear tire with missing hubcap (bare rim and lug dots) -->
+        <circle fill="#1f6f6b" cx="682" cy="204" r="23"/>
+        <circle fill="#1f6f6b" stroke="#8fd3c0" stroke-width="3" cx="682" cy="204" r="12"/>
+        <circle fill="#f6efe2" cx="682" cy="198" r="2.2"/>
+        <circle fill="#f6efe2" cx="688" cy="204" r="2.2"/>
+        <circle fill="#f6efe2" cx="682" cy="210" r="2.2"/>
+        <circle fill="#f6efe2" cx="676" cy="204" r="2.2"/>
+
+        <!-- Parked Car 3 (right, upright mid-century compact coupe) -->
+        <path fill="#1f6f6b" d="M958 206V172Q966 154 1006 152L1034 118Q1064 110 1108 118L1134 152Q1154 158 1160 178V206Z"/>
+        <path fill="#8fd3c0" d="M1038 126Q1066 119 1104 126L1122 152H1022Z"/>
+        <line stroke="#f6efe2" stroke-width="4" stroke-linecap="round" x1="974" y1="178" x2="1146" y2="178"/>
+        <circle fill="#1f6f6b" cx="1008" cy="204" r="22"/>
+        <circle fill="#f6efe2" cx="1008" cy="204" r="10.5"/>
+        <circle fill="#1f6f6b" cx="1008" cy="204" r="3.8"/>
+        <circle fill="#1f6f6b" cx="1112" cy="204" r="22"/>
+        <circle fill="#f6efe2" cx="1112" cy="204" r="10.5"/>
+        <circle fill="#1f6f6b" cx="1112" cy="204" r="3.8"/>
+      </g>
+
+      <!-- Near layer: street surface, curb line, and dashed lane markings -->
+      <g class="tld-layer-near">
+        <rect fill="#1f6f6b" x="-120" y="220" width="1640" height="64"/>
+        <rect fill="#f6efe2" x="-120" y="218" width="1640" height="5"/>
+        <g class="tld-lane-dashes">
+          <rect fill="#8fd3c0" x="-60" y="248" width="76" height="8" rx="4"/>
+          <rect fill="#8fd3c0" x="88" y="248" width="76" height="8" rx="4"/>
+          <rect fill="#8fd3c0" x="236" y="248" width="76" height="8" rx="4"/>
+          <rect fill="#8fd3c0" x="384" y="248" width="76" height="8" rx="4"/>
+          <rect fill="#f6efe2" x="532" y="248" width="76" height="8" rx="4"/>
+          <rect fill="#8fd3c0" x="680" y="248" width="76" height="8" rx="4"/>
+          <rect fill="#f6efe2" x="828" y="248" width="76" height="8" rx="4"/>
+          <rect fill="#8fd3c0" x="976" y="248" width="76" height="8" rx="4"/>
+          <rect fill="#8fd3c0" x="1124" y="248" width="76" height="8" rx="4"/>
+          <rect fill="#8fd3c0" x="1272" y="248" width="76" height="8" rx="4"/>
+          <rect fill="#8fd3c0" x="1420" y="248" width="76" height="8" rx="4"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Rounded-hub line badge in the open upper-right sky -->
+    <div class="tld-hub-wrap" aria-hidden="true">
+      <svg class="tld-hub-svg" viewBox="0 0 160 116" focusable="false">
+        <g class="tld-hub-lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path class="tld-hub-line tld-hub-line--apps" stroke="#17794a" d="M27 42H60Q68 42 73.7 36.3L84.3 25.7Q90 20 98 20H126"/>
+          <path class="tld-hub-line tld-hub-line--maps" stroke="#1d63c9" d="M27 58H138"/>
+          <path class="tld-hub-line tld-hub-line--tools" stroke="#6b3fb5" d="M27 74H60Q68 74 73.7 79.7L84.3 90.3Q90 96 98 96H126"/>
+        </g>
+        <rect class="tld-hub-pill" x="12" y="25" width="30" height="66" rx="15"/>
+        <g class="tld-hub-stops">
+          <rect class="tld-hub-stop tld-hub-stop--apps" x="117" y="11" width="18" height="18" rx="2"/>
+          <circle class="tld-hub-stop tld-hub-stop--maps" cx="138" cy="58" r="9.5"/>
+          <path class="tld-hub-stop tld-hub-stop--tools" d="M126 84.5 137.5 96 126 107.5 114.5 96Z"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Vertical Maps rail on a light neutral strip for consistent contrast -->
+    <div class="tld-rail-layer" aria-hidden="true">
+      <span class="tld-rail-strip"></span>
+      <span class="tld-rail-line"></span>
+    </div>
+
+    <!-- Centered stacked credit block -->
+    <div class="tld-foreground">
+      <div class="tld-credit">
+        <div class="tld-col">
+          <div class="tld-badge-wrap tld-fade tld-d1">
+            <span class="tld-line-badge">
+              <svg class="tld-badge-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#shape-circle"/></svg>
+              <span>Maps</span>
+            </span>
+          </div>
+
+          <p class="tld-role tld-fade tld-d2">MAPS LINE</p>
+        </div>
+
+        <div class="tld-title-row">
+          <div class="tld-station" aria-hidden="true">
+            <span class="tld-station-plate"></span>
+            <span class="tld-here-ring"></span>
+            <svg class="tld-station-sym" viewBox="0 0 16 16" focusable="false"><use href="#shape-circle"/></svg>
+          </div>
+          <div class="tld-col">
+            <h4 class="tld-title tld-fade tld-d3" id="t-abandoned-vehicle-map--day">{{name}}</h4>
+          </div>
+        </div>
+
+        <div class="tld-col">
+          <p class="tld-blurb tld-fade tld-d4">{{blurb}}</p>
+          <p class="tld-made tld-fade tld-d5">Made with: {{made}}</p>
+          <div class="tld-actions tld-fade tld-d6">
+            <span class="tld-status">{{status}}</span>
+            <a class="tld-link" href="{{href}}">See the project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
