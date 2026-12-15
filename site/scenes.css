@@ -22,16 +22,24 @@ html, body { overflow-x: clip; }
 :root[data-theme="light"] .sc-day { display: block; }
 :root[data-theme="light"] .sc-night { display: none; }
 
-/* The page line is fixed above the scenes. Its labels and marks are drawn for a plain page, so they get a
-   backing plate in the page color while they cross scene artwork. On the plain page the plate is invisible. */
+/* The page line is fixed above the scenes and crosses their artwork, so it has no full-height plate.
+   Each stop name gets its own small soft pill in the page color instead, so labels stay readable. */
 .pageline::before {
-  content: "";
-  position: absolute;
-  inset: -0.5rem -0.375rem -0.75rem;
-  z-index: -1;
-  border-radius: 0.5rem;
-  background: var(--bg);
-  opacity: 1;
+  content: none;
+}
+
+.pageline-name {
+  padding: 0.125rem 0.4rem;
+  border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+
+/* Wide screens: the page line hugs the left edge of the window, not the centred column.
+   The scene rail sits just to its right (see the end of this file). */
+@media (min-width: 88rem) {
+  .pageline {
+    left: 1rem;
+  }
 }
 
 /* Day scenes */
@@ -81,7 +89,9 @@ html, body { overflow-x: clip; }
   z-index: 1;
   display: block;
   width: calc(100% + 120px);
-  height: clamp(260px, 35vh, 360px);
+  height: auto;
+  aspect-ratio: 1400 / 280;
+  min-height: clamp(260px, 35vh, 360px);
   pointer-events: none;
 }
 
@@ -178,7 +188,7 @@ html, body { overflow-x: clip; }
   bottom: 0;
   left: calc(var(--tld-rail-x) - 11px);
   width: 28px;
-  background: var(--tld-rail-bg);
+  background: transparent;
 }
 
 .sc-day .tld-rail-line {
@@ -519,6 +529,8 @@ html, body { overflow-x: clip; }
   .sc-day .tld-backdrop {
     bottom: 8vh;
     height: 28vh;
+    min-height: 0;
+    aspect-ratio: auto;
   }
 
   .sc-day .tld-hub-wrap {
@@ -1173,5 +1185,28 @@ html, body { overflow-x: clip; }
   .sc-night .tl-layer--back,
   .sc-night .tl-layer--front {
     transform: none;
+  }
+}
+
+/* Wide screens: the scene rail sits just right of the page line (which is pinned at the window edge), at
+   9rem, where it already sat at 1440px. Text padding follows the rail, so the text stays centred. */
+@media (min-width: 88rem) {
+  .sc-day {
+    --tld-rail-x: 9rem;
+  }
+
+  .sc-night {
+    --tl-rail-x: 9rem;
+  }
+}
+
+/* Art box height follows the art's own proportions, so the "slice" scaling of the backdrops never crops the top
+   on wide windows. Day: 1400x280 art in a box 120px wider than the stage (see .tld-backdrop above).
+   Night: 1600x360 art in a box 160px wider, so 22.5vw + 36px. 100vw is never narrower than the stage, so the
+   box can only be a hair too tall (sides trim), never too short. The old viewport-height size stays as the
+   minimum, so 1440x900 looks as before, and the art stays anchored at the bottom. */
+@media (min-width: 48rem) {
+  .sc-night .tl-diorama {
+    height: max(clamp(320px, 40vh, 440px), calc(22.5vw + 36px));
   }
 }
