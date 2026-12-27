@@ -75,6 +75,11 @@ html, body { overflow-x: clip; }
   --tld-on-line: #ffffff;
 }
 
+.sc-day[data-line="games"] {
+  --tld-line: #a85f00;
+  --tld-on-line: #ffffff;
+}
+
 .sc-day .scene-stage {
   background: var(--tld-sky);
   color: var(--tld-ink);
@@ -141,7 +146,8 @@ html, body { overflow-x: clip; }
 
 .sc-day[data-line="maps"] .tld-hub-line--maps,
 .sc-day[data-line="apps"] .tld-hub-line--apps,
-.sc-day[data-line="tools"] .tld-hub-line--tools {
+.sc-day[data-line="tools"] .tld-hub-line--tools,
+.sc-day[data-line="games"] .tld-hub-line--games {
   stroke-width: 9.2;
 }
 
@@ -173,6 +179,7 @@ html, body { overflow-x: clip; }
 .sc-day.is-in .tld-hub-stop--apps { transition-delay: 240ms; }
 .sc-day.is-in .tld-hub-stop--maps { transition-delay: 370ms; }
 .sc-day.is-in .tld-hub-stop--tools { transition-delay: 500ms; }
+.sc-day.is-in .tld-hub-stop--games { transition-delay: 630ms; }
 
 /* Transit identity: light neutral rail strip + 6px rounded vertical line rail */
 .sc-day .tld-rail-layer {
@@ -701,6 +708,11 @@ html, body { overflow-x: clip; }
 
 .sc-night[data-line="tools"] {
   --tl-rail: #b199ff;
+  --tl-on-rail: #111417;
+}
+
+.sc-night[data-line="games"] {
+  --tl-rail: #ffc23d;
   --tl-on-rail: #111417;
 }
 

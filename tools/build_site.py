@@ -35,6 +35,7 @@ LINES = [
     dict(key="maps", name="Maps", shape="circle", note="Interactive maps built on public data."),
     dict(key="apps", name="Data apps", shape="square", note="Apps and pages that explore published numbers."),
     dict(key="tools", name="Tools", shape="diamond", note="Small web tools for Auxiliary members."),
+    dict(key="games", name="Games", shape="triangle", note="Games that run in the browser."),
 ]
 LINE_BY_KEY = {l["key"]: l for l in LINES}
 
@@ -42,21 +43,24 @@ ORDER = [
     "derelict-vessel-map", "abandoned-vehicle-map", "card-theft-map",
     "car-maker-identifier",
     "ppe-inspection-report",
+    "fare-dodger",
 ]
 LINE_OF = {
     "derelict-vessel-map": "maps", "abandoned-vehicle-map": "maps", "card-theft-map": "maps",
     "car-maker-identifier": "apps",
     "ppe-inspection-report": "tools",
+    "fare-dodger": "games",
 }
 
-# Live versions of the projects. A project in this list gets an "Open the live version" button on its
-# page. To unlink one, put a "#" in front of its line and run this script again.
+# Live versions of the projects. A project in this list gets a button on its page, labeled "Open the live
+# version" unless the project sets live_label. To unlink one, put a "#" in front of its line and run this script again.
 LIVE = {
     "abandoned-vehicle-map": "https://vehicles.mitchell-pon.com",
     "ppe-inspection-report": "https://ppe.mitchell-pon.com",
     "car-maker-identifier": "https://cars.mitchell-pon.com",
     "derelict-vessel-map": "https://boats.mitchell-pon.com",
     "card-theft-map": "https://cards.mitchell-pon.com",
+    "fare-dodger": "https://faredodger.mitchell-pon.com/",
 }
 
 STATUS = "Alpha (preview)"
@@ -202,6 +206,22 @@ P = [
             ]),
         ],
     ),
+    dict(
+        slug="fare-dodger", name="Fare Dodger",
+        blurb="A 3D browser game set in a fictional Bay Area transit center. Vault or pay at a gate, catch a train or bus and make it to the street.",
+        lede="A 3D chase game set in a six-floor transit station. Vault a fare gate, catch a train or a bus, and reach the street before you are caught.",
+        made="TypeScript, Three.js, Vite", status="Early alpha (v0.1.0)", live_label="Play in browser",
+        extra=[("Version", "0.1.0"), ("Plays on", "A desktop browser with WebGL2, a keyboard and a mouse.")],
+        notice="Early alpha (v0.1.0). Still in active development, so expect rough edges and changing gameplay. The agencies and transit lines in the game are made up, and it is not affiliated with any transit agency.",
+        sections=[
+            ("What it does", [
+                "The first vault starts a 60-second countdown, then a faster pursuer joins the chase. In a second mode, Fare Inspector, you check riders' fares during a two-minute shift.",
+            ]),
+            ("How it’s built", [
+                "Code generates the station, vehicles, characters and sounds.",
+            ]),
+        ],
+    ),
 ]
 
 P.sort(key=lambda p: ORDER.index(p["slug"]))
@@ -218,11 +238,33 @@ def link(path, preview):
 SCENE_DIR = HERE / "scenes"
 
 
+# The line badge in the corner of every day scene.
+HUB = '''\
+    <div class="tld-hub-wrap" aria-hidden="true">
+      <svg class="tld-hub-svg" viewBox="0 0 160 150" focusable="false">
+        <g class="tld-hub-lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path class="tld-hub-line tld-hub-line--apps" stroke="#17794a" d="M27 42H60Q68 42 73.7 36.3L84.3 25.7Q90 20 98 20H126"/>
+          <path class="tld-hub-line tld-hub-line--maps" stroke="#1d63c9" d="M27 58H138"/>
+          <path class="tld-hub-line tld-hub-line--tools" stroke="#6b3fb5" d="M27 74H60Q68 74 73.7 79.7L84.3 90.3Q90 96 98 96H126"/>
+          <path class="tld-hub-line tld-hub-line--games" stroke="#a85f00" d="M27 90H46Q54 90 59.7 95.7L92.3 128.3Q98 134 106 134H126"/>
+        </g>
+        <rect class="tld-hub-pill" x="12" y="25" width="30" height="82" rx="15"/>
+        <g class="tld-hub-stops">
+          <rect class="tld-hub-stop tld-hub-stop--apps" x="117" y="11" width="18" height="18" rx="2"/>
+          <circle class="tld-hub-stop tld-hub-stop--maps" cx="138" cy="58" r="9.5"/>
+          <path class="tld-hub-stop tld-hub-stop--tools" d="M126 84.5 137.5 96 126 107.5 114.5 96Z"/>
+          <path class="tld-hub-stop tld-hub-stop--games" d="M126 123 137 143H115Z"/>
+        </g>
+      </svg>
+    </div>'''
+
+
 def scene_html(p, kind, preview):
     text = (SCENE_DIR / kind / f"{p['slug']}.html").read_text(encoding="utf-8")
     values = {
         "name": e(p["name"]), "blurb": e(p["blurb"]), "made": e(p["made"]), "status": e(p["status"]),
         "line": a(p["line"]), "href": a(link(f"work/{p['slug']}/", preview)),
+        "hub": HUB,
     }
     for key, val in values.items():
         text = text.replace("{{" + key + "}}", val)
@@ -250,24 +292,26 @@ def pstop_html(p, preview):
 # ---------------------------------------------------------------------------
 NET_LAYOUTS = {
     "wide": dict(
-        view=(1000, 280), hub=(52, 150), hub_size=(30, 66), font=16,
+        view=(1000, 364), hub=(52, 159), hub_size=(30, 84), font=16,
         lines={
             "apps": [(52, 132), (214, 132), (284, 62), (600, 62)],
             "maps": [(52, 150), (930, 150)],
             "tools": [(52, 168), (214, 168), (284, 238), (600, 238)],
+            "games": [(52, 186), (206, 186), (332, 312), (600, 312)],
         },
-        first={"apps": 600, "maps": 380, "tools": 600},
-        label={"apps": "above", "maps": "below", "tools": "below"},
+        first={"apps": 600, "maps": 380, "tools": 600, "games": 600},
+        label={"apps": "above", "maps": "below", "tools": "below", "games": "below"},
     ),
     "tall": dict(
-        view=(340, 420), hub=(52, 28), hub_size=(66, 30), font=16,
+        view=(340, 438), hub=(61, 28), hub_size=(84, 30), font=16,
         lines={
-            "tools": [(70, 28), (70, 56), (110, 96), (110, 112)],
-            "apps": [(52, 28), (52, 140), (110, 198), (110, 214)],
-            "maps": [(34, 28), (34, 394)],
+            "games": [(88, 28), (88, 58), (110, 80), (110, 96)],
+            "tools": [(70, 28), (70, 108), (110, 148), (110, 164)],
+            "apps": [(52, 28), (52, 158), (110, 216), (110, 232)],
+            "maps": [(34, 28), (34, 412)],
         },
-        first={"tools": 112, "apps": 214, "maps": 266},
-        label={"apps": "right", "maps": "right", "tools": "right"},
+        first={"games": 96, "tools": 164, "apps": 232, "maps": 284},
+        label={"apps": "right", "maps": "right", "tools": "right", "games": "right"},
     ),
 }
 NET_STOP = 26     # size of a station shape, in drawing units
@@ -603,7 +647,7 @@ def detail_page(i, preview):
     live_url = LIVE.get(p["slug"])
     live = (
         f'<div class="actions live"><a class="btn" href="{a(live_url)}" target="_blank" rel="noopener">'
-        "Open the live version</a></div>\n"
+        f"{e(p.get('live_label', 'Open the live version'))}</a></div>\n"
         if live_url else ""
     )
     return (

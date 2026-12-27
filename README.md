@@ -1,6 +1,6 @@
 # Portfolio site
 
-A static portfolio for five projects: the derelict vessel map, the abandoned vehicle map, the collectible theft map, the car maker identifier and the PPE inspection report. It is plain HTML, CSS and a little JavaScript, so there is nothing to build before it goes live.
+A static portfolio for six projects: the derelict vessel map, the abandoned vehicle map, the collectible theft map, the car maker identifier, the PPE inspection report and Fare Dodger, a browser game. It is plain HTML, CSS and a little JavaScript, so there is nothing to build before it goes live.
 
 ```
 site/                 The website: pages, styles and images.
@@ -25,13 +25,13 @@ Then open http://localhost:8000.
 
 ## Projects
 
-Each project has its own GitHub repo, and the portfolio only links to them. All five are shown as **Alpha (preview)**. They are proofs of concept, meant to show ideas and not finished products.
+Each project has its own GitHub repo, and the portfolio links to a repo only where it is public. Five projects are shown as **Alpha (preview)**, and Fare Dodger as **Early alpha (v0.1.0)**. They are proofs of concept, meant to show ideas and not finished products.
 
 ## Editing the site
 
 Everything on the pages comes from `tools/build_site.py`. Edit it, run it, and commit the result.
 
-- **Live links.** Every project page has an **Open the live version** button that opens the project in a new tab. The addresses come from `LIVE` near the top of the script. A line with a `#` in front of it is off, and that project page shows no button.
+- **Live links.** Every project page has an **Open the live version** button that opens the project in a new tab. A project can set its own label with `live_label`, so Fare Dodger’s says **Play in browser**. The addresses come from `LIVE` near the top of the script. A line with a `#` in front of it is off, and that project page shows no button.
 - **Statuses.** They all come from `STATUS` in the same file. Change it, or set `status=` on a single project.
 - **Contact.** The email address on the Contact section comes from `EMAIL` near the top of the script.
 
