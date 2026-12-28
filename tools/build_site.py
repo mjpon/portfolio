@@ -208,14 +208,14 @@ P = [
     ),
     dict(
         slug="fare-dodger", name="Fare Dodger",
-        blurb="A 3D browser game set in a fictional Bay Area transit center. Vault or pay at a gate, catch a train or bus and make it to the street.",
-        lede="A 3D chase game set in a six-floor transit station. Vault a fare gate, catch a train or a bus, and reach the street before you are caught.",
+        blurb="A 3D browser game where you play as a Dodger fan dodging the fare. Vault a gate, catch a train or bus and make it to the street.",
+        lede="A 3D chase game where you play as a Dodger fan dodging the fare in a multi-level transit station. Make it to the street before you get caught.",
         made="TypeScript, Three.js, Vite", status="Early alpha (v0.1.0)", live_label="Play in browser",
         extra=[("Version", "0.1.0"), ("Plays on", "A desktop browser with WebGL2, a keyboard and a mouse.")],
-        notice="Early alpha (v0.1.0). Still in active development, so expect rough edges and changing gameplay. The agencies and transit lines in the game are made up, and it is not affiliated with any transit agency.",
+        notice="Early alpha (v0.1.0). Still in active development, so expect rough edges and changing gameplay. The station, agencies and transit lines in the game are made up. The game is not affiliated with any transit agency, sports team or Major League Baseball.",
         sections=[
             ("What it does", [
-                "The first vault starts a 60-second countdown, then a faster pursuer joins the chase. In a second mode, Fare Inspector, you check riders' fares during a two-minute shift.",
+                "Vault a fare gate, catch a train or bus and try to make it to the street. You can also pay the fare. The first vault starts a 60-second countdown. When it runs out, a faster pursuer joins the chase. In a second mode, Fare Inspector, you check riders' fares during a two-minute shift.",
             ]),
             ("How it’s built", [
                 "Code generates the station, vehicles, characters and sounds.",
