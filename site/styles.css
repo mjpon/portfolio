@@ -15,8 +15,8 @@
   --on-signal: #ffffff;
   --maps: #1d63c9;
   --on-maps: #ffffff;
-  --concepts: #eb9800;
-  --on-concepts: #1b1f23;
+  --games: #a85f00;
+  --on-games: #ffffff;
   --apps: #17794a;
   --on-apps: #ffffff;
   --tools: #6b3fb5;
@@ -45,8 +45,8 @@
     --on-signal: #111417;
     --maps: #6aa6ff;
     --on-maps: #111417;
-    --concepts: #ffc23d;
-    --on-concepts: #111417;
+    --games: #ffc23d;
+    --on-games: #111417;
     --apps: #45d08a;
     --on-apps: #111417;
     --tools: #b199ff;
@@ -71,8 +71,8 @@
   --on-signal: #111417;
   --maps: #6aa6ff;
   --on-maps: #111417;
-  --concepts: #ffc23d;
-  --on-concepts: #111417;
+  --games: #ffc23d;
+  --on-games: #111417;
   --apps: #45d08a;
   --on-apps: #111417;
   --tools: #b199ff;
@@ -86,9 +86,9 @@
   --on-line: var(--on-maps);
 }
 
-[data-line="concepts"] {
-  --line: var(--concepts);
-  --on-line: var(--on-concepts);
+[data-line="games"] {
+  --line: var(--games);
+  --on-line: var(--on-games);
 }
 
 [data-line="apps"] {
@@ -583,7 +583,8 @@ a.badge:hover {
 
 .net > svg[data-focus="maps"] [data-line="maps"],
 .net > svg[data-focus="apps"] [data-line="apps"],
-.net > svg[data-focus="tools"] [data-line="tools"] {
+.net > svg[data-focus="tools"] [data-line="tools"],
+.net > svg[data-focus="games"] [data-line="games"] {
   opacity: 1;
 }
 

@@ -3,7 +3,7 @@
 Usage:  python3 tools/check_scenes.py <folder that Cloudflare serves>      (for example: site)
 
 Each project stop on the home page has one day scene and one night scene. This script checks that:
-  - there are 5 stops, in the order of ORDER, each inside the right line group,
+  - there is one stop per project, in the order of ORDER, each inside the right line group,
   - each stop has exactly one day and one night scene with the same data-line,
   - each scene title is the project's name, and each scene link is a relative work/<slug>/ that exists,
   - scenes contain no http(s) links, and there is no video, img, mp4, webm, ttf, woff or Archivo in the site,

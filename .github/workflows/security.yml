@@ -48,7 +48,7 @@ jobs:
       - name: Security headers
         run: python3 tools/check_headers.py site
 
-      # The home page scenes: 5 stops, a day and a night scene each, right names and links, no media or fonts.
+      # The home page scenes: one stop per project, a day and a night scene each, right names and links, no media or fonts.
       - name: Scenes
         run: python3 tools/check_scenes.py site
 

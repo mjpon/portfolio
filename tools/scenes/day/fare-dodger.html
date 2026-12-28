@@ -1,0 +1,101 @@
+<section class="scene sc-day scene--06" data-line="{{line}}" aria-labelledby="t-fare-dodger--day">
+  <div class="scene-stage">
+    <!-- Fare Dodger backdrop: station arches and a blank departure board, fare gates with a figure vaulting one, then a platform edge and train -->
+    <svg class="tld-backdrop" viewBox="0 0 1400 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <!-- Far layer: station arches and a blank departure board -->
+      <g class="tld-layer-far">
+        <path fill="none" stroke="#72c4b2" stroke-width="14" d="M-90 222V112C-90 -2 190 -2 190 112V222M190 222V112C190 -2 470 -2 470 112V222M470 222V112C470 -2 750 -2 750 112V222M750 222V112C750 -2 1030 -2 1030 112V222M1030 222V112C1030 -2 1310 -2 1310 112V222M1310 222V112C1310 -2 1590 -2 1590 112V222"/>
+        <path stroke="#1f6f6b" stroke-width="3" d="M556 0V12M664 0V12"/>
+        <rect fill="#1f6f6b" x="530" y="10" width="160" height="66" rx="6"/>
+        <path stroke="#8fd3c0" stroke-width="7" stroke-linecap="round" d="M546 28H618M646 28H674M546 43H600M646 43H674M546 58H626M646 58H674"/>
+      </g>
+
+      <!-- Mid layer: fare gates with a figure vaulting the middle one -->
+      <g class="tld-layer-mid">
+        <g fill="#72c4b2" stroke="#1f6f6b" stroke-width="2.5">
+          <rect x="424" y="160" width="36" height="62" rx="7"/>
+          <rect x="554" y="160" width="36" height="62" rx="7"/>
+          <rect x="684" y="160" width="36" height="62" rx="7"/>
+          <rect x="814" y="160" width="36" height="62" rx="7"/>
+          <rect x="944" y="160" width="36" height="62" rx="7"/>
+        </g>
+        <g fill="#f6efe2" stroke="#1f6f6b" stroke-width="2">
+          <path d="M460 176H502V208H460ZM512 176H554V208H512ZM590 176H632V208H590ZM642 176H684V208H642ZM720 176H762V208H720ZM772 176H814V208H772ZM850 176H892V208H850ZM902 176H944V208H902Z"/>
+        </g>
+        <g fill="#1f6f6b">
+          <circle cx="442" cy="174" r="6"/>
+          <circle cx="572" cy="174" r="6"/>
+          <circle cx="702" cy="174" r="6"/>
+          <circle cx="832" cy="174" r="6"/>
+          <circle cx="962" cy="174" r="6"/>
+        </g>
+        <!-- Vaulting figure: one hand on the gate, legs swinging over -->
+        <g fill="none" stroke="#1b1f23" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="10" d="M690 120L668 112L656 92M692 122L708 138L704 158"/>
+          <path stroke-width="12" d="M724 132L752 116L782 128M724 132L746 148L774 144"/>
+          <path stroke-width="18" d="M693 122L724 132"/>
+        </g>
+        <circle fill="#1b1f23" cx="684" cy="101" r="13"/>
+      </g>
+
+      <!-- Near layer: platform edge and a plain train -->
+      <g class="tld-layer-near">
+        <rect fill="#1f6f6b" x="-120" y="222" width="1640" height="62"/>
+        <rect fill="#f6efe2" x="-120" y="222" width="1640" height="6"/>
+        <path stroke="#1f6f6b" stroke-width="3" stroke-dasharray="10 12" d="M-120 225H1520"/>
+        <g fill="#8fd3c0">
+          <rect x="-60" y="238" width="476" height="46" rx="14"/>
+          <rect x="428" y="238" width="544" height="46" rx="14"/>
+          <rect x="984" y="238" width="476" height="46" rx="14"/>
+        </g>
+        <path stroke="#1f6f6b" stroke-width="18" stroke-dasharray="46 18" d="M-30 255H390M458 255H942M1014 255H1430"/>
+        <path stroke="#f6efe2" stroke-width="3" d="M-60 272H416M428 272H972M984 272H1460"/>
+      </g>
+    </svg>
+
+    <!-- Rounded-hub line badge in the open upper-right sky -->
+{{hub}}
+
+    <!-- Vertical Games rail on a light neutral strip for consistent contrast -->
+    <div class="tld-rail-layer" aria-hidden="true">
+      <span class="tld-rail-strip"></span>
+      <span class="tld-rail-line"></span>
+    </div>
+
+    <!-- Centered stacked credit block -->
+    <div class="tld-foreground">
+      <div class="tld-credit">
+        <div class="tld-col">
+          <div class="tld-badge-wrap tld-fade tld-d1">
+            <span class="tld-line-badge">
+              <svg class="tld-badge-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#shape-triangle"/></svg>
+              <span>Games</span>
+            </span>
+          </div>
+
+          <p class="tld-role tld-fade tld-d2">GAMES LINE</p>
+        </div>
+
+        <div class="tld-title-row">
+          <div class="tld-station" aria-hidden="true">
+            <span class="tld-station-plate"></span>
+            <span class="tld-here-ring"></span>
+            <svg class="tld-station-sym" viewBox="0 0 16 16" focusable="false"><use href="#shape-triangle"/></svg>
+          </div>
+          <div class="tld-col">
+            <h4 class="tld-title tld-fade tld-d3" id="t-fare-dodger--day">{{name}}</h4>
+          </div>
+        </div>
+
+        <div class="tld-col">
+          <p class="tld-blurb tld-fade tld-d4">{{blurb}}</p>
+          <p class="tld-made tld-fade tld-d5">Made with: {{made}}</p>
+          <div class="tld-actions tld-fade tld-d6">
+            <span class="tld-status">{{status}}</span>
+            <a class="tld-link" href="{{href}}">See the project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
